@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FilterLab — Create Your Effect</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="logo">✦</span> Filter<span>Lab</span></a>
+  <span class="pill"><i></i> CREATIVE STUDIO</span>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">CAMERA EFFECT STUDIO</p>
+    <h1>Buat efek kamera<br><span>versi kamu sendiri.</span></h1>
+    <p>Coba efek, atur tampilannya, lalu simpan preset buatanmu.</p>
+  </section>
+
+  <section class="studio">
+    <div class="camera-panel">
+      <div class="panel-head"><div><small>LIVE PREVIEW</small><h2>Kamera kamu</h2></div><span class="live-dot">● LIVE</span></div>
+      <div class="viewfinder" id="viewfinder">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="captureCanvas" hidden></canvas>
+        <div class="placeholder" id="placeholder"><div class="camera-icon">◉</div><b>Kamera belum aktif</b><span>Izinkan akses kamera untuk mencoba filter</span></div>
+        <div class="sticker" id="stickerPreview"></div>
+        <div class="cam-label">FILTERLAB • PREVIEW</div>
+      </div>
+      <div class="camera-actions">
+        <button class="primary" id="startCamera">Aktifkan kamera</button>
+        <button class="secondary" id="switchCamera">Ganti kamera</button>
+        <button class="secondary" id="takePhoto">Ambil foto</button>
+      </div>
+      <p class="hint" id="cameraStatus">Kamera hanya aktif setelah kamu memberi izin.</p>
+    </div>
+
+    <div class="editor-panel">
+      <div class="panel-head"><div><small>EFFECT EDITOR</small><h2>Studio filter</h2></div><span class="step">01 / 02</span></div>
+      <label class="field-label" for="effectName">Nama filter</label>
+      <input id="effectName" maxlength="28" value="Efek Kreasiku" placeholder="Nama filter kamu">
+      <label class="field-label">Filter cepat</label>
+      <div class="presets" id="presets">
+        <button class="preset active" data-preset="normal">Original</button>
+        <button class="preset" data-preset="warm">Warm</button>
+        <button class="preset" data-preset="mono">Mono</button>
+        <button class="preset" data-preset="dream">Dream</button>
+        <button class="preset" data-preset="vivid">Vivid</button>
+        <button class="preset" data-preset="vintage">Vintage</button>
+      </div>
+      <div class="controls">
+        <div class="range-row"><label for="brightness">Kecerahan</label><output id="brightnessOut">100%</output></div>
+        <input id="brightness" type="range" min="50" max="160" value="100">
+        <div class="range-row"><label for="contrast">Kontras</label><output id="contrastOut">100%</output></div>
+        <input id="contrast" type="range" min="50" max="180" value="100">
+        <div class="range-row"><label for="saturation">Saturasi</label><output id="saturationOut">100%</output></div>
+        <input id="saturation" type="range" min="0" max="200" value="100">
+        <div class="range-row"><label for="blur">Blur</label><output id="blurOut">0px</output></div>
+        <input id="blur" type="range" min="0" max="5" value="0" step=".5">
+        <div class="range-row"><label for="hue">Warna (Hue)</label><output id="hueOut">0°</output></div>
+        <input id="hue" type="range" min="0" max="360" value="0">
+      </div>
+      <label class="field-label" for="stickerText">Teks / stiker sederhana</label>
+      <input id="stickerText" maxlength="32" placeholder="Contoh: Hello ✨">
+      <div class="editor-actions">
+        <button class="primary" id="savePreset">Simpan filterku</button>
+        <button class="secondary" id="reset">Reset</button>
+      </div>
+      <p class="hint">Preset tersimpan di browser/perangkat ini.</p>
+    </div>
+  </section>
+
+  <section class="saved-section">
+    <div class="section-head"><div><small>YOUR COLLECTION</small><h2>Filter buatanmu</h2></div><span id="presetCount">0 filter</span></div>
+    <div id="savedFilters" class="saved-grid"><p class="empty">Belum ada filter tersimpan. Buat filter pertamamu!</p></div>
+  </section>
+  <section class="note"><b>Info:</b> Ini versi awal berbasis efek CSS pada kamera. Belum mendukung pelacakan wajah, AR 3D, atau mengunggah filter ke TikTok. Untuk kamera, buka melalui HTTPS atau localhost.</section>
+</main>
+<footer>© <span id="year"></span> FilterLab · Create your own look</footer>
+<script src="script.js"></script>
+</body>
+</html>
